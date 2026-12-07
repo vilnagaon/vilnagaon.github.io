@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Inventory Performance — Teatower — Semaine du 30 novembre 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #1a1a1a; }
+  .page { max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+  .header { background: #1a3a5c; color: #fff; padding: 22px 28px; border-radius: 10px; margin-bottom: 20px; display:flex; justify-content:space-between; align-items:center; }
+  .header .sub { font-size: 11px; opacity: .7; margin-top: 4px; }
+  .header .badge { background: #D9B364; color: #000; font-weight: 700; font-size: 11px; padding: 4px 14px; border-radius: 99px; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; margin-bottom: 20px; }
+  .kpi { background: #fff; border-radius: 8px; padding: 14px 16px; border: 1px solid #dde3ea; }
+  .kpi .label { font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: .6px; font-weight: 600; margin-bottom: 6px; }
+  .kpi .value { font-size: 24px; font-weight: 800; line-height: 1.1; }
+  .kpi .value.green { color: #15803d; }
+  .kpi .value.red { color: #dc2626; }
+  .kpi .value.orange { color: #d97706; }
+  .kpi .value.navy { color: #1a3a5c; }
+  .kpi .sub { font-size: 10.5px; color: #94a3b8; margin-top: 4px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .card { background: #fff; border-radius: 8px; border: 1px solid #dde3ea; padding: 16px 18px; }
+  .card-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: #64748b; margin-bottom: 12px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th { background: #f8fafc; color: #64748b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; padding: 7px 10px; text-align:left; border-bottom: 2px solid #e2e8f0; }
+  th.r { text-align:right; }
+  td { padding: 7px 10px; border-bottom: 1px solid #f1f5f9; }
+  td.r { text-align:right; font-weight:600; }
+  td.red { color:#dc2626; font-weight:700; }
+  td.green { color:#15803d; font-weight:700; }
+  td.orange { color:#d97706; font-weight:700; }
+  tr:last-child td { border-bottom:none; }
+  .total-row td { font-weight:700; background:#f8fafc; border-top: 2px solid #1a3a5c; }
+
+  .status-ok { display:inline-block; background:#dcfce7; color:#15803d; font-size:10px; font-weight:700; padding:2px 8px; border-radius:99px; }
+  .status-warn { display:inline-block; background:#fef9c3; color:#a16207; font-size:10px; font-weight:700; padding:2px 8px; border-radius:99px; }
+  .status-bad { display:inline-block; background:#fee2e2; color:#dc2626; font-size:10px; font-weight:700; padding:2px 8px; border-radius:99px; }
+
+  .bar-wrap { height:8px; background:#f1f5f9; border-radius:4px; margin-top:6px; }
+  .bar-fill { height:8px; border-radius:4px; }
+
+  .obs { background: #1a3a5c; color:#fff; border-radius:8px; padding:18px 22px; margin-bottom:16px; }
+  .obs h3 { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:#D9B364; margin-bottom:12px; }
+  .obs-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; font-size:12px; line-height:1.7; }
+  .obs-item strong { color:#D9B364; display:block; margin-bottom:3px; }
+
+  .footnote { font-size:10.5px; color:#94a3b8; text-align:center; margin-top:16px; padding-top:12px; border-top:1px solid #e2e8f0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div>
+    <div style="font-size:20px;font-weight:800;">Weekly Inventory Performance</div>
+    <div class="sub">Teatower SA · Semaine S49 · 30 novembre 2026 – 6 décembre 2026 · Nick (Supply Chain) + Fabian (Odoo)</div>
+  </div>
+  <div class="badge">7 décembre 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi">
+    <div class="label">Stock négatif (vendable)</div>
+    <div class="value red">235</div>
+    <div class="sub">176 produits · Cible : 0</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Ruptures produits A</div>
+    <div class="value red">7 / 98</div>
+    <div class="sub">Cible &lt; 5%</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Ajustements S49</div>
+    <div class="value green">116</div>
+    <div class="sub">vs 186 S48 · -70 · Cible : ↓</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Valorisation totale</div>
+    <div class="value orange">335 413€</div>
+    <div class="sub">vs baseline 295 987€ · +13.3%</div>
+  </div>
+  <div class="kpi">
+    <div class="label">A à risque (1–5 u.)</div>
+    <div class="value orange">1</div>
+    <div class="sub">Le thé de la Mère Noël (100 g vrac)</div>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <div class="card-title">KPI 1 — Stock négatif vendable (top 15 par ampleur, sur 235 lignes / 176 produits)</div>
+    <table>
+      <thead><tr><th>Produit</th><th>Emplacement</th><th class="r">Qté</th><th>Statut</th></tr></thead>
+      <tbody><tr><td>[boite semi-auto x25] boite semi-auto x25</td><td>TT/Stock</td><td class="r red">-712</td><td><span class="status-warn">Négatif</span></td></tr><tr><td>[HC250735] Pêche de vigne_ BE-BIO-01 25 enveloppes</td><td>TT/Entrée</td><td class="r red">-359</td><td><span class="status-warn">Négatif</span></td></tr><tr><td>[OPA014] OPALYA Brightening milk ULTRA STRONG 500 ml</td><td>TT/Stock/PICK/D-30-01</td><td class="r red">-24</td><td><span class="status-warn">Négatif</span></td></tr><tr><td>[V0905] Un Noël Vanillé</td><td>NAM/Stock</td><td class="r red">-21</td><td><span class="status-warn">Négatif</span></td></tr><tr><td>[MENU-NL-2024] MENU HORECA NL 2024</td><td>TT/Stock/PICK/A-28-00-02-01</td><td class="r red">-20</td><td><span class="status-warn">Négatif</span></td></tr><tr><td>[V0638] Sérénité - BIO (100 g vrac)</td><td>TT/Stock/PICK/B-06-00-01-01</td><td class="r red">-19</td><td><span class="status-warn">Négatif</span></td></tr><tr><td>[A1110] Perles Fruitées Pêche - Bubble Tea 240g</td><td>TT/Stock/PICK/C-01-00-00-01</td><td class="r red">-18</td><td><span class="status-warn">Négatif</span></td></tr><tr><td>[A1109] Perles Fruitées Passion - Bubble Tea 240g</td><td>TT/Stock/PICK/C-01-00-00-01</td><td class="r red">-18</td><td><span class="status-warn">Négatif</span></td></tr><tr><td>[A1107] Perles fruitées Fraise des bois - Bubble Tea 240g</td><td>TT/Stock/PICK/C-01-00-00-01</td><td class="r red">-18</td><td><span class="status-warn">Négatif</span></td></tr><tr><td>[A1108] Perles fruitées Litchi - Bubble Tea 240g</td><td>TT/Stock/PICK/C-01-00-00-01</td><td class="r red">-18</td><td><span class="status-warn">Négatif</span></td></tr><tr><td>[I0301] Tisane tropicale (20 infusettes)</td><td>TT/Stock/PICK/A-27-00-01-02</td><td class="r red">-18</td><td><span class="status-warn">Négatif</span></td></tr><tr><td>[A1144] Boule à thé Carla</td><td>TT/Stock/PICK/C-02-00-01-01</td><td class="r red">-18</td><td><span class="status-warn">Négatif</span></td></tr><tr><td>[A0503] Filtre feuille verte</td><td>TT/Stock/PICK/C-02-00-01-02</td><td class="r red">-16</td><td><span class="status-warn">Négatif</span></td></tr><tr><td>[I0847] Couleur Mojito (20 infusettes)</td><td>TT/Stock/PICK/A-14-00-00-02</td><td class="r red">-15</td><td><span class="status-warn">Négatif</span></td></tr><tr><td>[MENU-NL-2024] MENU HORECA NL 2024</td><td>TT/Stock/PICK/A-01-00</td><td class="r red">-15</td><td><span class="status-warn">Négatif</span></td></tr></tbody>
+    </table>
+    <div style="margin-top:10px;font-size:11px;color:#64748b;background:#fff8e1;border-radius:6px;padding:8px 12px;">
+      ⚠ 235 lignes négatives sur produits vendables (thés vrac, infusettes, accessoires) réparties sur 176 produits — dont 170 en entrepôt (TT/Stock + PICK). Ateliers, chèques cadeaux, matières premières (MP_) et tests exclus du scope vendable.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">KPI 2 — ABC Classification & Ruptures</div>
+    <table>
+      <thead><tr><th>Classe</th><th class="r">Produits</th><th>Ruptures (qty≤0)</th><th>À risque (1–5u)</th></tr></thead>
+      <tbody>
+        <tr class="total-row" style="background:#fee2e2!important">
+          <td><strong>A — Top vendeurs (80% des ventes)</strong></td><td class="r"><strong>98</strong></td>
+          <td class="red"><strong>7 🔴</strong></td><td class="orange">1</td>
+        </tr>
+        <tr><td>B — Vendeurs secondaires (15%)</td><td class="r">137</td><td>—</td><td>—</td></tr>
+        <tr><td>C — Longue traîne (5%)</td><td class="r">680</td><td>—</td><td>—</td></tr>
+        <tr class="total-row"><td><strong>TOTAL (vendable, storable)</strong></td><td class="r"><strong>915</strong></td><td colspan="2"></td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:8px;font-size:11px;color:#64748b;">
+      <table style="margin-top:4px;">
+        <thead><tr><th>Ruptures A</th><th class="r">Qté</th></tr></thead>
+        <tbody><tr><td>[boite semi-auto x25] boite semi-auto x25</td><td class="r red">-712</td></tr><tr><td>[OPA015] OPALYA Brightening milk VERY STRONG 500 ml</td><td class="r red">0</td></tr><tr><td>[OPA010] OPALYA Brightening milk with carrot oil 500 ml</td><td class="r red">0</td></tr><tr><td>[OPA009] Makeup remover pads - Hydra</td><td class="r red">0</td></tr><tr><td>[V0905] Un Noël Vanillé</td><td class="r red">-28</td></tr><tr><td>[OPA012] OPALYA Brightening exfoliating shower gel Vanilla 500 ml</td><td class="r red">0</td></tr><tr><td>[OPA013] OPALYA Brightening exfoliating shower gel Almond 500 ml</td><td class="r red">0</td></tr></tbody>
+      </table>
+      <table style="margin-top:8px;">
+        <thead><tr><th>À risque A (1–5u)</th><th class="r">Qté</th></tr></thead>
+        <tbody><tr><td>[V0803] Le thé de la Mère Noël (100 g vrac)</td><td class="r orange">1</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <div class="card-title">KPI 3 — Stock produits A par boutique</div>
+    <table>
+      <thead><tr><th>Boutique</th><th class="r">Ruptures locales A</th><th class="r">/ Total A</th><th>Taux</th><th>Cible</th></tr></thead>
+      <tbody><tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#2D5016;margin-right:6px;"></span>Waterloo</td><td class="r orange">13</td><td class="r">98</td><td class="orange">13.3%</td><td>&lt; 10%</td></tr><tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#8B4513;margin-right:6px;"></span>Namur</td><td class="r orange">12</td><td class="r">98</td><td class="orange">12.2%</td><td>&lt; 10%</td></tr><tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#1a5276;margin-right:6px;"></span>Liège</td><td class="r orange">13</td><td class="r">98</td><td class="orange">13.3%</td><td>&lt; 10%</td></tr><tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#7d3c98;margin-right:6px;"></span>Rocourt</td><td class="r orange">18</td><td class="r">98</td><td class="orange">18.4%</td><td>&lt; 10%</td></tr></tbody>
+    </table>
+    <div style="margin-top:6px;font-size:10.5px;color:#64748b;background:#f8fafc;border-radius:4px;padding:6px 10px;">
+      Ruptures locales = produits A sans stock dans la boutique.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">KPI 4 — Ajustements d'inventaire WoW</div>
+    <table>
+      <thead><tr><th>Semaine</th><th class="r">Ajustements</th><th class="r">Δ</th><th>Tendance</th></tr></thead>
+      <tbody>
+        <tr><td>S48</td><td class="r">186</td><td class="r">—</td><td>—</td></tr>
+        <tr class="total-row">
+          <td><strong>S49</strong></td>
+          <td class="r green"><strong>116</strong></td>
+          <td class="r green"><strong>-70</strong></td>
+          <td><span class="status-ok">↓ En baisse</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:12px;">
+      <div style="font-size:10.5px;color:#64748b;margin-bottom:4px;">S48 vs S49</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:100%;background:#e2e8f0;"></div></div>
+      <div class="bar-wrap" style="margin-top:4px;"><div class="bar-fill" style="width:62%;background:#15803d;"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;margin-top:3px;"><span>S48: 186</span><span>S49: 116 (-38%)</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:16px;">
+  <div class="card-title">KPI 5 — Valorisation du stock par emplacement</div>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:14px;">
+    <div style="background:#f8fafc;border-radius:6px;padding:12px;text-align:center;"><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Waterloo</div><div style="font-size:18px;font-weight:800;color:#2D5016;">15 439€</div><div style="font-size:10px;color:#94a3b8;">stock magasin</div></div><div style="background:#f8fafc;border-radius:6px;padding:12px;text-align:center;"><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Liège</div><div style="font-size:18px;font-weight:800;color:#1a5276;">19 756€</div><div style="font-size:10px;color:#94a3b8;">stock magasin</div></div><div style="background:#f8fafc;border-radius:6px;padding:12px;text-align:center;"><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Namur</div><div style="font-size:18px;font-weight:800;color:#8B4513;">18 046€</div><div style="font-size:10px;color:#94a3b8;">stock magasin</div></div><div style="background:#f8fafc;border-radius:6px;padding:12px;text-align:center;"><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Rocourt</div><div style="font-size:18px;font-weight:800;color:#7d3c98;">10 164€</div><div style="font-size:10px;color:#94a3b8;">stock magasin</div></div><div style="background:#f8fafc;border-radius:6px;padding:12px;text-align:center;"><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Entrepôt (TT)</div><div style="font-size:18px;font-weight:800;color:#1a3a5c;">272 008€</div><div style="font-size:10px;color:#94a3b8;">stock + PICK</div></div><div style="background:#1a3a5c;border-radius:6px;padding:12px;text-align:center;"><div style="font-size:10px;color:#EFF0F5;opacity:.7;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">TOTAL</div><div style="font-size:18px;font-weight:800;color:#D9B364;">335 413€</div><div style="font-size:10px;color:#EFF0F5;opacity:.7;">vs baseline 295 987€ · <span style="color:#D9B364">+13.3%</span></div></div>
+  </div>
+  <div style="font-size:11px;color:#64748b;background:#f8fafc;border-radius:6px;padding:8px 12px;">
+    La baseline 295 987€ du 04/04/2026 n'incluait pas Rocourt : l'écart n'est pas à périmètre constant.
+  </div>
+</div>
+
+
+<div class="card" style="margin-bottom:16px;border-left:4px solid #dc2626;">
+  <div class="card-title">⚠ Anomalie data — écart hors norme (à investiguer prioritairement)</div>
+  <table><thead><tr><th>Produit</th><th>Emplacement</th><th class="r">Qté</th></tr></thead>
+  <tbody><tr><td>[INFUSETTE THE GLACE] Infusette thé glacé</td><td>TT/Stock</td><td class="r red">-137160</td></tr></tbody></table>
+</div>
+
+<div class="obs">
+  <h3>Observations & Actions — Semaine S49</h3>
+  <div class="obs-grid">
+    <div class="obs-item">
+      <strong>✅ Points positifs</strong>
+      91 produits A sur 98 sans rupture globale. Ajustements : 116 cette semaine contre 186.
+    </div>
+    <div class="obs-item">
+      <strong>⚠ Points d'attention</strong>
+      7 produit(s) A en rupture. 235 lignes en stock négatif vendable (176 produits). Ajustements en baisse de 70 WoW (-38%). 1 produit(s) A proche de la rupture.
+    </div>
+    <div class="obs-item">
+      <strong>🔴 Actions prioritaires</strong>
+      1. Réappro produits A en rupture : boite semi-auto x25, OPALYA Brightening milk VERY STRONG 500 ml, OPALYA Brightening milk with carrot oil 500 ml, Makeup remover pads - Hydra, Un Noël Vanillé, OPALYA Brightening exfoliating shower gel Vanilla 500 ml, OPALYA Brightening exfoliating shower gel Almond 500 ml · 2. Produits A à risque : Le thé de la Mère Noël (100 g vrac) · 3. Régulariser les stocks négatifs · 4. Investiguer les écarts anormaux (>1000 u.)
+    </div>
+  </div>
+</div>
+
+<div class="footnote">
+  Teatower SA · Weekly Inventory Performance S49 · 7 décembre 2026 · Nick (Supply Chain) + Fabian (Odoo v18)<br>
+  Données : Odoo stock.quant + stock.move + product.product · Baseline valuation : 04/04/2026 (295 987€)<br>
+  Cibles : Neg. stock vendable = 0 · Ruptures A &lt; 5% · A risque par store &lt; 10% · Ajustements ↓ · Valorisation ±5%
+</div>
+
+</div>
+</body>
+</html>
