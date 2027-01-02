@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Dashboard — Teatower — 2027-01-02</title>
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --card: #ffffff;
+    --border: #e8e5df;
+    --text: #2c2c2c;
+    --muted: #7a7a7a;
+    --accent: #5b7f5e;
+    --accent-light: #e8f0e8;
+    --up: #2e7d32;
+    --up-bg: #e8f5e9;
+    --down: #c62828;
+    --down-bg: #ffebee;
+    --neutral: #666;
+    --neutral-bg: #f5f5f5;
+    --gold: #c6930a;
+    --silver: #757575;
+    --bronze: #a0522d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--accent);
+  }
+  header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  header .meta {
+    text-align: right;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .grid.full { grid-template-columns: 1fr; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .card h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 16px 0 8px;
+  }
+  .kpi-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    flex: 1;
+    text-align: center;
+    padding: 12px 8px;
+    background: var(--accent-light);
+    border-radius: 8px;
+  }
+  .kpi-box .value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .kpi-box .label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-top: 2px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    text-align: left;
+    padding: 8px 10px;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--muted);
+    border-bottom: 2px solid var(--border);
+  }
+  th.right, td.right { text-align: right; }
+  td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fafaf8; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge.up { background: var(--up-bg); color: var(--up); }
+  .badge.down { background: var(--down-bg); color: var(--down); }
+  .badge.neutral { background: var(--neutral-bg); color: var(--neutral); }
+  .rank { display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; font-weight: 700; font-size: 12px; }
+  .rank-1 { background: #fff8e1; color: var(--gold); }
+  .rank-2 { background: #f5f5f5; color: var(--silver); }
+  .rank-3 { background: #fbe9e7; color: var(--bronze); }
+  .page-path { font-family: 'SF Mono', Menlo, monospace; font-size: 12px; color: var(--accent); }
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 28px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .empty { color: var(--muted); font-style: italic; padding: 12px 0; }
+  .store-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    margin-bottom: 20px;
+  }
+  .store-card.rank-first { border-left: 4px solid var(--gold); }
+  .store-card.rank-second { border-left: 4px solid var(--silver); }
+  .store-card.rank-third { border-left: 4px solid var(--bronze); }
+  .store-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .store-header h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    border: none;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .store-header .store-rank {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+  .store-header .store-rank.r1 { background: #fff8e1; color: var(--gold); }
+  .store-header .store-rank.r2 { background: #f5f5f5; color: var(--silver); }
+  .store-header .store-rank.r3 { background: #fbe9e7; color: var(--bronze); }
+  .alert {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 6px;
+  }
+  .alert.warn { background: #fff3e0; color: #e65100; }
+  .alert.good { background: var(--up-bg); color: var(--up); }
+  .mini-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .mini-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .hour-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+  .hour-bar .hour-label { width: 80px; color: var(--muted); }
+  .hour-bar .bar {
+    height: 16px;
+    background: var(--accent-light);
+    border-radius: 3px;
+    position: relative;
+    min-width: 2px;
+  }
+  .hour-bar .bar-value {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    min-width: 50px;
+  }
+  @media (max-width: 768px) {
+    .grid { grid-template-columns: 1fr; }
+    .grid.three { grid-template-columns: 1fr; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .mini-grid.three { grid-template-columns: 1fr; }
+    .kpi-row { flex-wrap: wrap; }
+    .kpi-box { min-width: 45%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Morning Dashboard &mdash; Teatower</h1>
+  <div class="meta">
+    <div><strong>2027-01-02</strong> &middot; Donn&eacute;es du 2027-01-01</div>
+    <div>G&eacute;n&eacute;r&eacute; le 2027-01-02 09:46</div>
+  </div>
+</header>
+<div class="section-title">🌤️ M&eacute;t&eacute;o &mdash; hier + 3 jours</div>
+<div class="grid"><div class="card"><h2 style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:50%;background:#2D5016;display:inline-block;"></span>Waterloo</h2><div style="display:flex;gap:6px;"><div style="flex:1;text-align:center;background:#f7f7f4;border-radius:8px;padding:8px 4px;"><div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.5px;font-weight:600;">Hier</div><div style="font-size:22px;line-height:1.5;">🌧️</div><div style="font-size:15px;font-weight:700;color:#222;">6°</div><div style="font-size:11px;color:#aaa;">2°</div><div style="font-size:10px;color:#e65100;font-weight:700;">&nbsp;</div></div><div style="flex:1;text-align:center;background:#f7f7f4;border-radius:8px;padding:8px 4px;"><div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.5px;font-weight:600;">Auj.</div><div style="font-size:22px;line-height:1.5;">🌦️</div><div style="font-size:15px;font-weight:700;color:#222;">4°</div><div style="font-size:11px;color:#aaa;">1°</div><div style="font-size:10px;color:#e65100;font-weight:700;">&nbsp;</div></div><div style="flex:1;text-align:center;background:#f7f7f4;border-radius:8px;padding:8px 4px;"><div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.5px;font-weight:600;">J+1</div><div style="font-size:22px;line-height:1.5;">🌦️</div><div style="font-size:15px;font-weight:700;color:#222;">4°</div><div style="font-size:11px;color:#aaa;">0°</div><div style="font-size:10px;color:#e65100;font-weight:700;">&nbsp;</div></div><div style="flex:1;text-align:center;background:#f7f7f4;border-radius:8px;padding:8px 4px;"><div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.5px;font-weight:600;">J+2</div><div style="font-size:22px;line-height:1.5;">🌨️</div><div style="font-size:15px;font-weight:700;color:#222;">3°</div><div style="font-size:11px;color:#aaa;">-1°</div><div style="font-size:10px;color:#e65100;font-weight:700;">&nbsp;</div></div></div></div><div class="card"><h2 style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:50%;background:#8B4513;display:inline-block;"></span>Namur</h2><div style="display:flex;gap:6px;"><div style="flex:1;text-align:center;background:#f7f7f4;border-radius:8px;padding:8px 4px;"><div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.5px;font-weight:600;">Hier</div><div style="font-size:22px;line-height:1.5;">🌧️</div><div style="font-size:15px;font-weight:700;color:#222;">6°</div><div style="font-size:11px;color:#aaa;">2°</div><div style="font-size:10px;color:#e65100;font-weight:700;">&nbsp;</div></div><div style="flex:1;text-align:center;background:#f7f7f4;border-radius:8px;padding:8px 4px;"><div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.5px;font-weight:600;">Auj.</div><div style="font-size:22px;line-height:1.5;">🌦️</div><div style="font-size:15px;font-weight:700;color:#222;">4°</div><div style="font-size:11px;color:#aaa;">2°</div><div style="font-size:10px;color:#e65100;font-weight:700;">&nbsp;</div></div><div style="flex:1;text-align:center;background:#f7f7f4;border-radius:8px;padding:8px 4px;"><div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.5px;font-weight:600;">J+1</div><div style="font-size:22px;line-height:1.5;">🌦️</div><div style="font-size:15px;font-weight:700;color:#222;">5°</div><div style="font-size:11px;color:#aaa;">1°</div><div style="font-size:10px;color:#e65100;font-weight:700;">&nbsp;</div></div><div style="flex:1;text-align:center;background:#f7f7f4;border-radius:8px;padding:8px 4px;"><div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.5px;font-weight:600;">J+2</div><div style="font-size:22px;line-height:1.5;">🌦️</div><div style="font-size:15px;font-weight:700;color:#222;">4°</div><div style="font-size:11px;color:#aaa;">0°</div><div style="font-size:10px;color:#e65100;font-weight:700;">&nbsp;</div></div></div></div><div class="card"><h2 style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:50%;background:#1a5276;display:inline-block;"></span>Liège</h2><div style="display:flex;gap:6px;"><div style="flex:1;text-align:center;background:#f7f7f4;border-radius:8px;padding:8px 4px;"><div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.5px;font-weight:600;">Hier</div><div style="font-size:22px;line-height:1.5;">🌧️</div><div style="font-size:15px;font-weight:700;color:#222;">6°</div><div style="font-size:11px;color:#aaa;">2°</div><div style="font-size:10px;color:#e65100;font-weight:700;">&nbsp;</div></div><div style="flex:1;text-align:center;background:#f7f7f4;border-radius:8px;padding:8px 4px;"><div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.5px;font-weight:600;">Auj.</div><div style="font-size:22px;line-height:1.5;">🌦️</div><div style="font-size:15px;font-weight:700;color:#222;">5°</div><div style="font-size:11px;color:#aaa;">2°</div><div style="font-size:10px;color:#e65100;font-weight:700;">&nbsp;</div></div><div style="flex:1;text-align:center;background:#f7f7f4;border-radius:8px;padding:8px 4px;"><div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.5px;font-weight:600;">J+1</div><div style="font-size:22px;line-height:1.5;">🌦️</div><div style="font-size:15px;font-weight:700;color:#222;">6°</div><div style="font-size:11px;color:#aaa;">2°</div><div style="font-size:10px;color:#e65100;font-weight:700;">&nbsp;</div></div><div style="flex:1;text-align:center;background:#f7f7f4;border-radius:8px;padding:8px 4px;"><div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.5px;font-weight:600;">J+2</div><div style="font-size:22px;line-height:1.5;">🌦️</div><div style="font-size:15px;font-weight:700;color:#222;">5°</div><div style="font-size:11px;color:#aaa;">0°</div><div style="font-size:10px;color:#e65100;font-weight:700;">&nbsp;</div></div></div></div></div>
+<div class="section-title">Hier vs Semaine derni&egrave;re vs Ann&eacute;e derni&egrave;re</div>
+<div class="kpi-row">
+  <div class="kpi-box"><div class="value">990</div><div class="label">Sessions</div></div>
+  <div class="kpi-box"><div class="value">709.94 €</div><div class="label">Revenu e-shop</div></div>
+  <div class="kpi-box"><div class="value">16</div><div class="label">Commandes</div></div>
+  <div class="kpi-box"><div class="value">44.37 €</div><div class="label">Panier moy.</div></div>
+  <div class="kpi-box"><div class="value">2.2%</div><div class="label">Taux conv.</div></div>
+</div>
+<div class="grid">
+<div class="card"><h2>Trafic (GA4)</h2>
+<table>
+<tr><th>M&eacute;trique</th><th class="right">Hier</th><th class="right">vs S-1</th><th class="right">vs N-1</th></tr>
+<tr><td>Sessions</td><td class="right"><strong>990</strong></td><td class="right"><span class="badge down">&darr; 4.5%</span></td><td class="right"><span class="badge up">&uarr; 135.2%</span></td></tr>
+<tr><td>Utilisateurs</td><td class="right"><strong>864</strong></td><td class="right"><span class="badge down">&darr; 34.9%</span></td><td class="right"><span class="badge up">&uarr; 126.2%</span></td></tr>
+<tr><td>Pages vues</td><td class="right"><strong>5 233</strong></td><td class="right"><span class="badge up">&uarr; 35.3%</span></td><td class="right"><span class="badge up">&uarr; 373.6%</span></td></tr>
+<tr><td>Taux de rebond</td><td class="right"><strong>59.5%</strong></td><td class="right"><span class="badge down">&darr; 6.1%</span></td><td class="right"><span class="badge up">&uarr; 1.4%</span></td></tr>
+<tr><td>Dur&eacute;e moy.</td><td class="right"><strong>5m 14s</strong></td><td class="right">&mdash;</td><td class="right">&mdash;</td></tr>
+<tr><td>Taux conv.</td><td class="right"><strong>2.2%</strong></td><td class="right"><span class="badge up">&uarr; 359.4%</span></td><td class="right"><span class="badge up">+&infin;</span></td></tr>
+</table></div>
+<div class="card"><h2>Ventes (Shopify)</h2>
+<table>
+<tr><th>M&eacute;trique</th><th class="right">Hier</th><th class="right">vs S-1</th><th class="right">vs N-1</th></tr>
+<tr><td>Commandes</td><td class="right"><strong>16</strong></td><td class="right"><span class="badge up">&uarr; 220.0%</span></td><td class="right"><span class="badge up">+&infin;</span></td></tr>
+<tr><td>Revenu</td><td class="right"><strong>709.94 €</strong></td><td class="right"><span class="badge up">&uarr; 311.4%</span></td><td class="right"><span class="badge up">+&infin;</span></td></tr>
+<tr><td>Revenu net</td><td class="right"><strong>709.94 €</strong></td><td class="right"><span class="badge up">&uarr; 311.4%</span></td><td class="right"><span class="badge up">+&infin;</span></td></tr>
+<tr><td>Panier moyen</td><td class="right"><strong>44.37 €</strong></td><td class="right"><span class="badge up">&uarr; 28.6%</span></td><td class="right"><span class="badge up">+&infin;</span></td></tr>
+<tr><td>Nouveaux clients</td><td class="right"><strong>4</strong></td><td class="right">&mdash;</td><td class="right">&mdash;</td></tr>
+<tr><td>Clients r&eacute;currents</td><td class="right"><strong>12</strong></td><td class="right">&mdash;</td><td class="right">&mdash;</td></tr>
+</table></div>
+</div>
+<div class="section-title">7 derniers jours vs N-1</div>
+<div class="grid">
+<div class="card"><h2>Trafic (GA4)</h2>
+<table>
+<tr><th>M&eacute;trique</th><th class="right">7 jours</th><th class="right">N-1</th><th class="right">&Eacute;volution</th></tr>
+<tr><td>Sessions</td><td class="right"><strong>6 483</strong></td><td class="right">4 102</td><td class="right"><span class="badge up">&uarr; 58.0%</span></td></tr>
+<tr><td>Utilisateurs</td><td class="right"><strong>5 704</strong></td><td class="right">3 303</td><td class="right"><span class="badge up">&uarr; 72.7%</span></td></tr>
+<tr><td>Pages vues</td><td class="right"><strong>30 727</strong></td><td class="right">10 476</td><td class="right"><span class="badge up">&uarr; 193.3%</span></td></tr>
+<tr><td>Taux conv.</td><td class="right"><strong>1.4%</strong></td><td class="right">0.0%</td><td class="right"><span class="badge up">+&infin;</span></td></tr>
+<tr><td>Revenu GA4</td><td class="right"><strong>5 621.92 €</strong></td><td class="right">0.00 €</td><td class="right"><span class="badge up">+&infin;</span></td></tr>
+</table></div>
+<div class="card"><h2>Ventes (Shopify)</h2>
+<table>
+<tr><th>M&eacute;trique</th><th class="right">7 jours</th><th class="right">N-1</th><th class="right">&Eacute;volution</th></tr>
+<tr><td>Commandes</td><td class="right"><strong>70</strong></td><td class="right">0</td><td class="right"><span class="badge up">+&infin;</span></td></tr>
+<tr><td>Revenu</td><td class="right"><strong>3 480.66 €</strong></td><td class="right">0.00 €</td><td class="right"><span class="badge up">+&infin;</span></td></tr>
+<tr><td>Revenu net</td><td class="right"><strong>3 480.66 €</strong></td><td class="right">0.00 €</td><td class="right"><span class="badge up">+&infin;</span></td></tr>
+<tr><td>Panier moyen</td><td class="right"><strong>49.72 €</strong></td><td class="right">0.00 €</td><td class="right"><span class="badge up">+&infin;</span></td></tr>
+</table></div>
+</div>
+<div class="section-title">Top 5 produits e-shop (Shopify)</div>
+<div class="grid">
+<div class="card"><h2>Hier</h2>
+<table>
+<tr><th>#</th><th>Produit</th><th class="right">Unit&eacute;s</th><th class="right">Revenu</th><th class="right">vs N-1</th></tr>
+<tr><td><span class="rank rank-1">1</span></td><td>Coffret Noël 2026 - boîte métal 48 infusettes - Te...</td><td class="right">3</td><td class="right">72.00 €</td><td class="right"><span class="badge neutral">&#127881; nouveau</span></td></tr>
+<tr><td><span class="rank rank-2">2</span></td><td>Infusion de fruits pomme cerise cannelle - Au coin...</td><td class="right">6</td><td class="right">57.60 €</td><td class="right"><span class="badge neutral">&#127881; nouveau</span></td></tr>
+<tr><td><span class="rank rank-3">3</span></td><td>Calendrier de l'Avent 2026 - 24 moments magiques, ...</td><td class="right">2</td><td class="right">48.00 €</td><td class="right"><span class="badge neutral">&#127881; nouveau</span></td></tr>
+<tr><td><span class="rank">4</span></td><td>Infusion de fruits chocolat noisette - Trésor des ...</td><td class="right">4</td><td class="right">38.40 €</td><td class="right"><span class="badge neutral">&#127881; nouveau</span></td></tr>
+<tr><td><span class="rank">5</span></td><td>Thé vert parfumé pistache pomme cranberry - Eclat ...</td><td class="right">3</td><td class="right">34.50 €</td><td class="right"><span class="badge neutral">&#127881; nouveau</span></td></tr>
+</table>
+</div>
+<div class="card"><h2>7 derniers jours</h2>
+<table>
+<tr><th>#</th><th>Produit</th><th class="right">Unit&eacute;s</th><th class="right">Revenu</th><th class="right">vs N-1</th></tr>
+<tr><td><span class="rank rank-1">1</span></td><td>Infusion de fruits fraise mûre cassis framboise - ...</td><td class="right">13</td><td class="right">156.50 €</td><td class="right"><span class="badge neutral">&#127881; nouveau</span></td></tr>
+<tr><td><span class="rank rank-2">2</span></td><td>Atelier Matcha - Boutique Liège</td><td class="right">5</td><td class="right">150.00 €</td><td class="right"><span class="badge neutral">&#127881; nouveau</span></td></tr>
+<tr><td><span class="rank rank-3">3</span></td><td>Coffret Noël 2026 - boîte métal 48 infusettes - Te...</td><td class="right">5</td><td class="right">132.00 €</td><td class="right"><span class="badge neutral">&#127881; nouveau</span></td></tr>
+<tr><td><span class="rank">4</span></td><td>Infusion de fruits chocolat noisette - Trésor des ...</td><td class="right">11</td><td class="right">122.40 €</td><td class="right"><span class="badge neutral">&#127881; nouveau</span></td></tr>
+<tr><td><span class="rank">5</span></td><td>Infusion de fruits pomme cerise cannelle - Au coin...</td><td class="right">11</td><td class="right">117.60 €</td><td class="right"><span class="badge neutral">&#127881; nouveau</span></td></tr>
+</table>
+</div>
+</div>
+<div class="section-title">Mailchimp &mdash; vs m&ecirc;me jour l'an dernier</div>
+<div class="grid">
+<div class="card"><h2>Activit&eacute; (hier)</h2>
+<table>
+<tr><th>M&eacute;trique</th><th class="right">Hier</th><th class="right">N-1 (m&ecirc;me jour)</th><th class="right">&Eacute;volution</th></tr>
+<tr><td>Campagnes envoy&eacute;es</td><td class="right"><strong>4</strong></td><td class="right">0</td><td class="right"><span class="badge up">+&infin;</span></td></tr>
+<tr><td>Emails envoy&eacute;s</td><td class="right"><strong>14 182</strong></td><td class="right">0</td><td class="right"><span class="badge up">+&infin;</span></td></tr>
+<tr><td>Open rate</td><td class="right"><strong>27.5%</strong></td><td class="right">0.0%</td><td class="right"><span class="badge up">+&infin;</span></td></tr>
+<tr><td>Click rate</td><td class="right"><strong>0.58%</strong></td><td class="right">0.00%</td><td class="right"><span class="badge up">+&infin;</span></td></tr>
+</table></div>
+<div class="card"><h2>Audience</h2>
+<table>
+<tr><th>M&eacute;trique</th><th class="right">Aujourd'hui</th><th class="right">N-1 (fin de mois)</th><th class="right">&Eacute;volution</th></tr>
+<tr><td>Abonn&eacute;s actifs</td><td class="right"><strong>44 675</strong></td><td class="right">37 719</td><td class="right"><span class="badge up">&uarr; 18.4%</span></td></tr>
+<tr><td>D&eacute;sabonn&eacute;s cumul&eacute;s</td><td class="right"><strong>18 070</strong></td><td class="right">12 714</td><td class="right"><span class="badge up">&uarr; 42.1%</span></td></tr>
+</table></div>
+</div>
+<div class="section-title">POS Magasins &mdash; Hier</div>
+<div class="kpi-row">
+  <div class="kpi-box"><div class="value">0</div><div class="label">Tickets</div></div>
+  <div class="kpi-box"><div class="value">0.00 €</div><div class="label">CA TTC</div></div>
+  <div class="kpi-box"><div class="value">0.00 €</div><div class="label">Panier moyen</div></div>
+  <div class="kpi-box"><div class="value">0.0</div><div class="label">UPT</div></div>
+  <div class="kpi-box"><div class="value">0.00 €</div><div class="label">TVA</div></div>
+</div>
+<div class="section-title">POS Magasins &mdash; 7 derniers jours</div>
+<div class="kpi-row">
+  <div class="kpi-box"><div class="value">1 144</div><div class="label">Tickets</div></div>
+  <div class="kpi-box"><div class="value">28 999.12 €</div><div class="label">CA TTC</div></div>
+  <div class="kpi-box"><div class="value">25.35 €</div><div class="label">Panier moyen</div></div>
+  <div class="kpi-box"><div class="value">2.1</div><div class="label">UPT</div></div>
+  <div class="kpi-box"><div class="value">2 146.38 €</div><div class="label">TVA</div></div>
+</div>
+<div class="store-card rank-first">
+<div class="store-header"><h2>Namur </h2><span class="store-rank r1">#1 CA</span></div>
+<div class="kpi-row">
+  <div class="kpi-box"><div class="value">464</div><div class="label">Tickets</div></div>
+  <div class="kpi-box"><div class="value">11 894.06 €</div><div class="label">CA TTC</div></div>
+  <div class="kpi-box"><div class="value">25.63 €</div><div class="label">Panier moy.</div></div>
+  <div class="kpi-box"><div class="value">2.2</div><div class="label">UPT</div></div>
+</div>
+<div class="mini-grid">
+<div>
+<h3 style="font-size:13px;font-weight:600;margin-bottom:8px;">Top 5 produits</h3>
+<table>
+<tr><th>#</th><th>Produit</th><th class="right">Qt&eacute;</th><th class="right">CA</th></tr>
+<tr><td><span class="rank rank-1">1</span></td><td>Coffret Noël boite metal 48 envelop...</td><td class="right">26</td><td class="right">750.00 €</td></tr>
+<tr><td><span class="rank rank-2">2</span></td><td>Coffret découverte Noël 2026 - 25 i...</td><td class="right">35</td><td class="right">511.50 €</td></tr>
+<tr><td><span class="rank rank-3">3</span></td><td>Coffret Cacahuète 2026 - 10 infuset...</td><td class="right">37</td><td class="right">355.51 €</td></tr>
+<tr><td><span class="rank">4</span></td><td>Trésor des lutins (100 g vrac)</td><td class="right">29</td><td class="right">334.20 €</td></tr>
+<tr><td><span class="rank">5</span></td><td>Matin enneigé - 100g</td><td class="right">26</td><td class="right">301.20 €</td></tr>
+</table>
+</div>
+<div>
+<h3 style="font-size:13px;font-weight:600;margin-bottom:8px;">Ventes par heure</h3>
+<div class="hour-bar"><span class="hour-label">10:00</span><span class="bar" style="width:24.82640487724016%"></span><span class="bar-value">22t / 539.16 €</span></div>
+<div class="hour-bar"><span class="hour-label">11:00</span><span class="bar" style="width:71.862394783858%"></span><span class="bar-value">58t / 1 560.65 €</span></div>
+<div class="hour-bar"><span class="hour-label">12:00</span><span class="bar" style="width:48.41968577901387%"></span><span class="bar-value">42t / 1 051.54 €</span></div>
+<div class="hour-bar"><span class="hour-label">13:00</span><span class="bar" style="width:52.70799182215019%"></span><span class="bar-value">43t / 1 144.67 €</span></div>
+<div class="hour-bar"><span class="hour-label">14:00</span><span class="bar" style="width:97.5355939071335%"></span><span class="bar-value">88t / 2 118.20 €</span></div>
+<div class="hour-bar"><span class="hour-label">15:00</span><span class="bar" style="width:87.2884165546203%"></span><span class="bar-value">73t / 1 895.66 €</span></div>
+<div class="hour-bar"><span class="hour-label">16:00</span><span class="bar" style="width:100.0%"></span><span class="bar-value">83t / 2 171.72 €</span></div>
+<div class="hour-bar"><span class="hour-label">17:00</span><span class="bar" style="width:55.136942147238145%"></span><span class="bar-value">49t / 1 197.42 €</span></div>
+<div class="hour-bar"><span class="hour-label">18:00</span><span class="bar" style="width:9.901828965059952%"></span><span class="bar-value">6t / 215.04 €</span></div>
+</div>
+</div>
+</div>
+<div class="store-card rank-second">
+<div class="store-header"><h2>Liège </h2><span class="store-rank r2">#2 CA</span></div>
+<div class="kpi-row">
+  <div class="kpi-box"><div class="value">280</div><div class="label">Tickets</div></div>
+  <div class="kpi-box"><div class="value">7 397.77 €</div><div class="label">CA TTC</div></div>
+  <div class="kpi-box"><div class="value">26.42 €</div><div class="label">Panier moy.</div></div>
+  <div class="kpi-box"><div class="value">2.4</div><div class="label">UPT</div></div>
+</div>
+<div class="mini-grid">
+<div>
+<h3 style="font-size:13px;font-weight:600;margin-bottom:8px;">Top 5 produits</h3>
+<table>
+<tr><th>#</th><th>Produit</th><th class="right">Qt&eacute;</th><th class="right">CA</th></tr>
+<tr><td><span class="rank rank-1">1</span></td><td>Coffret Cacahuète 2026 - 10 infuset...</td><td class="right">48</td><td class="right">457.50 €</td></tr>
+<tr><td><span class="rank rank-2">2</span></td><td>Coffret Noël boite metal 48 envelop...</td><td class="right">10</td><td class="right">289.50 €</td></tr>
+<tr><td><span class="rank rank-3">3</span></td><td>Récolte enchantée (100 g vrac)</td><td class="right">25</td><td class="right">279.00 €</td></tr>
+<tr><td><span class="rank">4</span></td><td>Coffret découverte Noël 2026 - 25 i...</td><td class="right">12</td><td class="right">173.25 €</td></tr>
+<tr><td><span class="rank">5</span></td><td>Gourmandise de Noël (100 g vrac)</td><td class="right">16</td><td class="right">172.20 €</td></tr>
+</table>
+</div>
+<div>
+<h3 style="font-size:13px;font-weight:600;margin-bottom:8px;">Ventes par heure</h3>
+<div class="hour-bar"><span class="hour-label">10:00</span><span class="bar" style="width:48.76374559936928%"></span><span class="bar-value">20t / 717.50 €</span></div>
+<div class="hour-bar"><span class="hour-label">11:00</span><span class="bar" style="width:45.615000883524296%"></span><span class="bar-value">19t / 671.17 €</span></div>
+<div class="hour-bar"><span class="hour-label">12:00</span><span class="bar" style="width:64.97301852682513%"></span><span class="bar-value">39t / 956.00 €</span></div>
+<div class="hour-bar"><span class="hour-label">13:00</span><span class="bar" style="width:50.880805774171165%"></span><span class="bar-value">35t / 748.65 €</span></div>
+<div class="hour-bar"><span class="hour-label">14:00</span><span class="bar" style="width:67.3496989221003%"></span><span class="bar-value">44t / 990.97 €</span></div>
+<div class="hour-bar"><span class="hour-label">15:00</span><span class="bar" style="width:100.0%"></span><span class="bar-value">58t / 1 471.38 €</span></div>
+<div class="hour-bar"><span class="hour-label">16:00</span><span class="bar" style="width:81.15986352947569%"></span><span class="bar-value">39t / 1 194.17 €</span></div>
+<div class="hour-bar"><span class="hour-label">17:00</span><span class="bar" style="width:40.080060895214004%"></span><span class="bar-value">24t / 589.73 €</span></div>
+<div class="hour-bar"><span class="hour-label">18:00</span><span class="bar" style="width:3.9554703747502336%"></span><span class="bar-value">2t / 58.20 €</span></div>
+</div>
+</div>
+</div>
+<div class="store-card rank-third">
+<div class="store-header"><h2>Rocourt </h2><span class="store-rank r3">#3 CA</span></div>
+<div class="kpi-row">
+  <div class="kpi-box"><div class="value">264</div><div class="label">Tickets</div></div>
+  <div class="kpi-box"><div class="value">6 011.50 €</div><div class="label">CA TTC</div></div>
+  <div class="kpi-box"><div class="value">22.77 €</div><div class="label">Panier moy.</div></div>
+  <div class="kpi-box"><div class="value">1.9</div><div class="label">UPT</div></div>
+</div>
+<div class="mini-grid">
+<div>
+<h3 style="font-size:13px;font-weight:600;margin-bottom:8px;">Top 5 produits</h3>
+<table>
+<tr><th>#</th><th>Produit</th><th class="right">Qt&eacute;</th><th class="right">CA</th></tr>
+<tr><td><span class="rank rank-1">1</span></td><td>Coffret Noël boite metal 48 envelop...</td><td class="right">24</td><td class="right">697.50 €</td></tr>
+<tr><td><span class="rank rank-2">2</span></td><td>Coffret Cacahuète 2026 - 10 infuset...</td><td class="right">38</td><td class="right">374.00 €</td></tr>
+<tr><td><span class="rank rank-3">3</span></td><td>Coffret découverte Noël 2026 - 25 i...</td><td class="right">20</td><td class="right">289.50 €</td></tr>
+<tr><td><span class="rank">4</span></td><td>Trésor des lutins (100 g vrac)</td><td class="right">19</td><td class="right">213.72 €</td></tr>
+<tr><td><span class="rank">5</span></td><td>Gourmandise de Noël (100 g vrac)</td><td class="right">15</td><td class="right">171.60 €</td></tr>
+</table>
+</div>
+<div>
+<h3 style="font-size:13px;font-weight:600;margin-bottom:8px;">Ventes par heure</h3>
+<div class="hour-bar"><span class="hour-label">10:00</span><span class="bar" style="width:26.775872886673113%"></span><span class="bar-value">20t / 315.80 €</span></div>
+<div class="hour-bar"><span class="hour-label">11:00</span><span class="bar" style="width:59.0697122314358%"></span><span class="bar-value">31t / 696.68 €</span></div>
+<div class="hour-bar"><span class="hour-label">12:00</span><span class="bar" style="width:67.0643197503858%"></span><span class="bar-value">28t / 790.97 €</span></div>
+<div class="hour-bar"><span class="hour-label">13:00</span><span class="bar" style="width:36.08383781858881%"></span><span class="bar-value">22t / 425.58 €</span></div>
+<div class="hour-bar"><span class="hour-label">14:00</span><span class="bar" style="width:81.29673907513866%"></span><span class="bar-value">42t / 958.83 €</span></div>
+<div class="hour-bar"><span class="hour-label">15:00</span><span class="bar" style="width:76.3900900442591%"></span><span class="bar-value">37t / 900.96 €</span></div>
+<div class="hour-bar"><span class="hour-label">16:00</span><span class="bar" style="width:100.0%"></span><span class="bar-value">49t / 1 179.42 €</span></div>
+<div class="hour-bar"><span class="hour-label">17:00</span><span class="bar" style="width:48.06939003917181%"></span><span class="bar-value">25t / 566.94 €</span></div>
+<div class="hour-bar"><span class="hour-label">18:00</span><span class="bar" style="width:14.949721049329332%"></span><span class="bar-value">10t / 176.32 €</span></div>
+</div>
+</div>
+</div>
+<div class="store-card ">
+<div class="store-header"><h2>Waterloo </h2></div>
+<div class="kpi-row">
+  <div class="kpi-box"><div class="value">136</div><div class="label">Tickets</div></div>
+  <div class="kpi-box"><div class="value">3 695.79 €</div><div class="label">CA TTC</div></div>
+  <div class="kpi-box"><div class="value">27.17 €</div><div class="label">Panier moy.</div></div>
+  <div class="kpi-box"><div class="value">2.1</div><div class="label">UPT</div></div>
+</div>
+<div class="mini-grid">
+<div>
+<h3 style="font-size:13px;font-weight:600;margin-bottom:8px;">Top 5 produits</h3>
+<table>
+<tr><th>#</th><th>Produit</th><th class="right">Qt&eacute;</th><th class="right">CA</th></tr>
+<tr><td><span class="rank rank-1">1</span></td><td>Coffret Cacahuète 2026 - 10 infuset...</td><td class="right">27</td><td class="right">257.00 €</td></tr>
+<tr><td><span class="rank rank-2">2</span></td><td>Récolte enchantée (100 g vrac)</td><td class="right">16</td><td class="right">188.40 €</td></tr>
+<tr><td><span class="rank rank-3">3</span></td><td>Bouilloire Tea Aroma Plus Gastrobac...</td><td class="right">1</td><td class="right">170.01 €</td></tr>
+<tr><td><span class="rank">4</span></td><td>Coffret Cadeau Ensemble Matcha Trad...</td><td class="right">4</td><td class="right">160.00 €</td></tr>
+<tr><td><span class="rank">5</span></td><td>Coffret Noël boite metal 48 envelop...</td><td class="right">5</td><td class="right">150.00 €</td></tr>
+</table>
+</div>
+<div>
+<h3 style="font-size:13px;font-weight:600;margin-bottom:8px;">Ventes par heure</h3>
+<div class="hour-bar"><span class="hour-label">09:00</span><span class="bar" style="width:22.569490272681676%"></span><span class="bar-value">2t / 171.00 €</span></div>
+<div class="hour-bar"><span class="hour-label">10:00</span><span class="bar" style="width:23.858986880658872%"></span><span class="bar-value">7t / 180.77 €</span></div>
+<div class="hour-bar"><span class="hour-label">11:00</span><span class="bar" style="width:86.43058891851226%"></span><span class="bar-value">17t / 654.85 €</span></div>
+<div class="hour-bar"><span class="hour-label">12:00</span><span class="bar" style="width:42.02940633001611%"></span><span class="bar-value">15t / 318.44 €</span></div>
+<div class="hour-bar"><span class="hour-label">13:00</span><span class="bar" style="width:34.92067682073754%"></span><span class="bar-value">14t / 264.58 €</span></div>
+<div class="hour-bar"><span class="hour-label">14:00</span><span class="bar" style="width:61.049811260987774%"></span><span class="bar-value">22t / 462.55 €</span></div>
+<div class="hour-bar"><span class="hour-label">15:00</span><span class="bar" style="width:100.0%"></span><span class="bar-value">26t / 757.66 €</span></div>
+<div class="hour-bar"><span class="hour-label">16:00</span><span class="bar" style="width:44.20056489718343%"></span><span class="bar-value">16t / 334.89 €</span></div>
+<div class="hour-bar"><span class="hour-label">17:00</span><span class="bar" style="width:67.46693767653036%"></span><span class="bar-value">16t / 511.17 €</span></div>
+<div class="hour-bar"><span class="hour-label">18:00</span><span class="bar" style="width:5.263574690494418%"></span><span class="bar-value">1t / 39.88 €</span></div>
+</div>
+</div>
+</div>
+<div class="section-title">Pages les plus visit&eacute;es (hier)</div>
+<div class="card">
+<table>
+<tr><th>#</th><th>Page</th><th class="right">Vues</th><th class="right">Dur&eacute;e moy.</th><th class="right">Rebond</th></tr>
+<tr><td><span class="rank rank-1">1</span></td><td><span class="page-path">/</span></td><td class="right">636</td><td class="right">1m 13s</td><td class="right">37.4%</td></tr>
+<tr><td><span class="rank rank-2">2</span></td><td><span class="page-path">/collections/soldes</span></td><td class="right">604</td><td class="right">3m 47s</td><td class="right">16.7%</td></tr>
+<tr><td><span class="rank rank-3">3</span></td><td><span class="page-path">/collections/accessoires</span></td><td class="right">286</td><td class="right">2m 47s</td><td class="right">11.1%</td></tr>
+<tr><td><span class="rank">4</span></td><td><span class="page-path">/collections/infusions</span></td><td class="right">282</td><td class="right">5m 12s</td><td class="right">8.8%</td></tr>
+<tr><td><span class="rank">5</span></td><td><span class="page-path">/collections/nos-thes</span></td><td class="right">248</td><td class="right">3m 10s</td><td class="right">5.3%</td></tr>
+<tr><td><span class="rank">6</span></td><td><span class="page-path">/search</span></td><td class="right">194</td><td class="right">2m 12s</td><td class="right">14.0%</td></tr>
+<tr><td><span class="rank">7</span></td><td><span class="page-path">/collections/coffrets-et-cadeaux</span></td><td class="right">78</td><td class="right">1m 8s</td><td class="right">5.7%</td></tr>
+<tr><td><span class="rank">8</span></td><td><span class="page-path">/en</span></td><td class="right">66</td><td class="right">0m 38s</td><td class="right">82.4%</td></tr>
+<tr><td><span class="rank">9</span></td><td><span class="page-path">/collections/all</span></td><td class="right">60</td><td class="right">2m 56s</td><td class="right">13.6%</td></tr>
+<tr><td><span class="rank">10</span></td><td><span class="page-path">/en/products/curved-glass-matcha-straw</span></td><td class="right">56</td><td class="right">0m 6s</td><td class="right">87.5%</td></tr>
+</table>
+</div>
+
+</body>
+</html>
